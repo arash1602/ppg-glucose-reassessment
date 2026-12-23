@@ -1,0 +1,12 @@
+scenario,min_RSS_mgdl,wavelength_nm,SDS
+as modeled,71.5,1090,SDS_2.9mm
+water x0.5,68.7,1120,SDS_2.9mm
+water x2,72.9,810,SDS_2.9mm
+blood x0.5,65.2,810,SDS_2.9mm
+blood x2,84.6,1120,SDS_2.9mm
+scat x0.5,47.7,1090,SDS_2.9mm
+scat x2,128.2,1100,SDS_2.9mm
+drift x0.5,70.8,1090,SDS_2.9mm
+drift x2,73.6,810,SDS_2.9mm
+all four x0.5,35.7,1090,SDS_2.9mm
+all four x2,143.0,1090,SDS_2.9mm

@@ -1,0 +1,6 @@
+step,readings,cases,patients
+intra-operative glucose labs,35358,5091,4818
+value 20-600 mg/dL,35343,5091,4818
+case has PLETH waveform,29724,4879,4632
+complete +/-8-min window,7293,3086,2996
+>= 10 accepted beats (cohort),7228,3079,2992

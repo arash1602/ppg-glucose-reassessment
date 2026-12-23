@@ -1,0 +1,8 @@
+noise,error_mgdl
+independent,11.3
+"detectors of one wavelength, rho=0.5",18.7
+"neighbouring wavelengths, rho=0.5",16.5
+"all channels, rho=0.5",8.0
+"detectors of one wavelength, rho=0.9",21.5
+"neighbouring wavelengths, rho=0.9",19.6
+"all channels, rho=0.9",3.6

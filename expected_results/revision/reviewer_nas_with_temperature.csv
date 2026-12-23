@@ -1,0 +1,22 @@
+confounders,k,error_mgdl,wavelengths
+paper confounders,4,11.3,"1340,1420,1580,1620"
+paper confounders,5,11.0,"1340,1420,1580,1620,1660"
+paper confounders,6,10.9,"1150,1340,1420,1580,1620,1660"
+paper confounders,7,10.5,"1150,1340,1420,1580,1620,1660,1690"
+paper confounders,8,9.5,"1150,1340,1370,1420,1580,1620,1660,1690"
+paper confounders,9,8.2,"1150,1310,1340,1370,1420,1580,1620,1660,1690"
+paper confounders,all 78,4.0,all
++ temperature,4,581.8,"1340,1420,1580,1620"
++ temperature,5,46.9,"1340,1420,1460,1580,1620"
++ temperature,6,19.4,"1340,1420,1460,1580,1620,1690"
++ temperature,7,16.1,"1090,1340,1420,1460,1580,1620,1690"
++ temperature,8,15.1,"1090,1340,1420,1460,1490,1580,1620,1690"
++ temperature,9,11.1,"1090,1270,1340,1420,1460,1490,1580,1620,1690"
++ temperature,all 78,5.0,all
++ temperature + melanin,4,4053.6,"1340,1420,1580,1620"
++ temperature + melanin,5,66.2,"1340,1420,1460,1580,1620"
++ temperature + melanin,6,23.6,"660,1340,1420,1460,1580,1620"
++ temperature + melanin,7,18.7,"660,1340,1420,1460,1580,1620,1690"
++ temperature + melanin,8,15.2,"660,1340,1420,1460,1490,1580,1620,1690"
++ temperature + melanin,9,12.5,"660,1310,1340,1420,1460,1490,1580,1620,1690"
++ temperature + melanin,all 78,5.7,all

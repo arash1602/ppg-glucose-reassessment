@@ -17,7 +17,7 @@ else:
 DATA_DIR = Path(os.environ.get("GLU_DATA_DIR", _default_data))
 
 RAW_DIR = DATA_DIR / "vitaldb_raw"          # one .npz per case (windows around glucose readings)
-PROC_DIR = DATA_DIR / "processed"           # beats / segments / reading table
+PROC_DIR = DATA_DIR / os.environ.get("GLU_PROC_SUBDIR", "processed")   # beats / segments / reading table
 MUST_DIR = DATA_DIR / "must"                # MUST dataset (manual download from Mendeley)
 
 # --- signal settings (same as the original paper) ---
@@ -30,6 +30,9 @@ FILTER_ORDER = 3
 SEG10_S = 10            # 10-s segments (paper baseline)
 BEAT_LEN = 100          # 1-s beat window at 100 Hz (paper)
 COS_SIM_MIN = 0.85      # template-matching threshold (paper)
+# minimum peak spacing for beat detection: 0.4 s here (HR up to 150 bpm); the original study used 0.8 s.
+# Set GLU_PEAK_DIST_S=0.8 (with GLU_PROC_SUBDIR=processed_peak08) to reproduce the original setting.
+PEAK_DIST_S = float(os.environ.get("GLU_PEAK_DIST_S", "0.4"))
 
 # caps per glucose reading (keeps memory bounded; readings are the unit of evaluation)
 MAX_SEG10_PER_READING = 24

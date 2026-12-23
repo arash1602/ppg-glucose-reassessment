@@ -86,6 +86,14 @@ download and feature steps resume where they stopped.
 | 14 | `python 13_device_train.py`, then `[run_device_avg.bat]` `python 14_device_avg.py` | device features, device model, firmware export (`esp32/firmware/include/device_model.h`) |
 | 15 | `python 17_device_window_check.py` | Table 18 (device model by PPG window) |
 | 16 | `[run_foundation.bat]`: `python 21_foundation_models.py download`, `embed`, `finetune`, `finetune --demo`, `probe` | pretrained PPG foundation models PaPaGei-S and Pulse-PPG, frozen and fine-tuned (Table 10; GPU, about 1.5 h; weights downloaded from Zenodo) |
+| 17 | `python 22_download_wide.py --workers 8` | revision: ±16-min PLETH windows around every glucose lab (`DATA_DIR/vitaldb_wide`; the ±8-min part is identical to step 1) |
+| 18 | `python 27_cohort.py` | revision: reading flow, included vs excluded patients and readings (Table 2) |
+| 19 | `python 23_timing_robustness.py --workers 2`, then `python 24_peak_spacing.py` | revision: window length, timestamp offsets, non-overlapping calibration, label change, 0.8-s peak spacing (Table 11) |
+| 20 | `python 26_label_checks.py` | revision: extreme laboratory values, PPG gain without raw-amplitude features (Table 11) |
+| 21 | `[run_peak08.bat]` | revision: ResNet34-1D with the original 0.8-s peak spacing (GPU; separate `processed_peak08` folder) |
+| 22 | `python 25_device_heldout.py`, then `esp32\hil_heldout.bat COMx` | revision: device model trained without fold-0 patients, hardware-in-the-loop test on 30 of their recordings, energy per estimate; `--restore` puts the deployed model back |
+| 23 | `python 28_statistics_revision.py` | revision: Clopper-Pearson intervals for detection (Table 12), Bonferroni and Holm adjustment of the two primary tests |
+| 24 | `cd simulation && python src/analysis/assumption_sensitivity.py` | revision: confounder magnitudes x0.5/x2, temperature, melanin, contact pressure, correlated noise (Tables 14, S8, S9) |
 
 Step 12 (`12_device_models.py`) is an earlier version of the device model kept for completeness; the
 paper uses steps 13, 14 and 17.

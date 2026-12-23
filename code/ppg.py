@@ -32,7 +32,7 @@ def robust_z(x):
 def detect_peaks(xz, fs=C.FS):
     # distance 0.4 s allows HR up to 150 bpm (paper used 0.8 s -> max 75 bpm, which
     # silently drops every beat of a tachycardic patient); prominence rejects noise.
-    p, _ = find_peaks(xz, distance=int(0.4 * fs), prominence=0.8)
+    p, _ = find_peaks(xz, distance=int(round(C.PEAK_DIST_S * fs)), prominence=0.8)
     return p
 
 

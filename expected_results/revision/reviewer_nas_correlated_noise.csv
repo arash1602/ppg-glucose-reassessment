@@ -1,0 +1,8 @@
+scenario,error_mgdl,set
+independent noise (paper),11.3,"4 wl (1340,1420,1580,1620)"
+"detectors of one wavelength correlated, rho=0.5",18.7,"4 wl (1340,1420,1580,1620)"
+"neighbouring wavelengths correlated, rho=0.5",16.5,"4 wl (1340,1420,1580,1620)"
+"all channels correlated, rho=0.5",8.0,"4 wl (1340,1420,1580,1620)"
+"detectors of one wavelength correlated, rho=0.9",21.5,"4 wl (1340,1420,1580,1620)"
+"neighbouring wavelengths correlated, rho=0.9",19.6,"4 wl (1340,1420,1580,1620)"
+"all channels correlated, rho=0.9",3.6,"4 wl (1340,1420,1580,1620)"

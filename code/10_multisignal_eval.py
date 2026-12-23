@@ -46,8 +46,9 @@ def load():
     extra = [c for c in ["preop_dm", "asa", "emop", "anestart"] if c not in R.columns]
     R = R.merge(cases[["caseid"] + extra], on="caseid", how="left")
     R["t_since_anes_min"] = (R["dt"] - R["anestart"]) / 60
-    ms = pd.read_csv(C.PROC_DIR / "multisignal.csv")
-    R = R.merge(ms, on="rid", how="left", suffixes=("", "_ms"))
+    ms_f = C.PROC_DIR / "multisignal.csv"
+    if ms_f.exists():   # step 09 output; without it only the clinical, time and PPG tiers can be evaluated
+        R = R.merge(pd.read_csv(ms_f), on="rid", how="left", suffixes=("", "_ms"))
     R["fold"] = data.subject_folds(R)
     # sensor artefacts -> missing
     for c, lo, hi in [("temp", 30, 42), ("bis", 1, 100), ("spo2", 50, 100), ("etco2", 5, 80),
