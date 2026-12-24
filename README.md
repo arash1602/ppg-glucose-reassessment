@@ -183,5 +183,11 @@ The device model is plain C (`firmware/src/glucose.c`, `device.c`), no ML librar
 ## 7. Licence and citation
 
 Code is released under the MIT licence (see `LICENSE`).
+
+The repository contains no complete recordings from either dataset. It does contain derived values: per-recording
+features and labels in `expected_results/` and `paper/data/`, and one 60-s PPG window used as a firmware test
+vector in `code/esp32/`. These are derived from VitalDB (PhysioNet release, CC BY 4.0) and MUST
+(Mendeley Data, CC BY 4.0) and are shared under the same licence, with attribution to the original authors.
+
 Please cite the paper above and, for the datasets, Lee et al., *Sci. Data* 9:279 (2022) (VitalDB) and
 Kermani & Esmaeili, Mendeley Data, doi:10.17632/37pm7jk7jn (2023) (MUST).
