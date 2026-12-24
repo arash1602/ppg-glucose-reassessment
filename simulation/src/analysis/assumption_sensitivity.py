@@ -9,11 +9,13 @@
 3. Net-analyte (multi-wavelength) error with temperature and melanin as added confounders (greedy
    additions to the four-wavelength set, >= 30 nm apart) and with correlated channel noise
    (generalized least squares).
+4. Exhaustive search of all 4- and 5-wavelength sets for each confounder set (about 12 min).
 
   python src/analysis/assumption_sensitivity.py      (from the simulation folder)
 Out: results_extended/assumption_*.csv
 """
 from pathlib import Path
+import itertools
 import sys
 
 import numpy as np
@@ -147,6 +149,33 @@ def main():
                  {"noise": f"neighbouring wavelengths, rho={r}", "error_mgdl": err(ch, corr(ch, adj=r))},
                  {"noise": f"all channels, rho={r}", "error_mgdl": err(ch, corr(ch, allc=r))}]
     T4 = pd.DataFrame(rows).round(1); print(T4.to_string(index=False)); T4.to_csv(RR / "assumption_correlated_noise.csv", index=False)
+
+    # exhaustive search of all 4- and 5-wavelength sets (>= 30 nm apart), separately for each confounder set
+    W = np.array(wl_list); rows = []
+    for lab, cols in [("model confounders", []), ("+ temperature", [Tcol]), ("+ temperature + melanin", [Tcol, Mcol])]:
+        K = Kt if not cols else np.concatenate([Kt] + [(c / np.linalg.norm(c))[..., None] for c in cols], axis=-1)
+        KK = np.einsum("wsi,wsj->wij", K, K); Kg = np.einsum("wsi,ws->wi", K, G); gg = (G ** 2).sum(1)
+        for rlab, pool in [("660-1700 nm", list(range(len(W)))), ("760-1700 nm", [i for i, w in enumerate(W) if w >= 760])]:
+            pw = W[pool]
+            for k in (4, 5):
+                combos = (c for c in itertools.combinations(range(len(pool)), k) if np.all(np.diff(pw[list(c)]) >= 30))
+                best, n = (np.inf, None), 0
+                while True:
+                    blk = np.array(list(itertools.islice(combos, 300000)))
+                    if not len(blk):
+                        break
+                    n += len(blk); sets = np.array(pool)[blk]
+                    A = KK[sets].sum(1); b = Kg[sets].sum(1); q = gg[sets].sum(1)
+                    x = np.linalg.solve(A + 1e-14 * np.eye(A.shape[-1]), b[..., None])[..., 0]
+                    nas2 = q - (b * x).sum(1)
+                    e = np.where(nas2 / q > 1e-10, RN.P["drift_rel"] / np.sqrt(np.clip(nas2, 1e-300, None)) * RN.MG, np.inf)
+                    i = int(np.argmin(e))
+                    if e[i] < best[0]:
+                        best = (float(e[i]), W[sets[i]].tolist())
+                rows.append({"confounders": lab, "range": rlab, "k": k, "exhaustive_best_mgdl": round(best[0], 1),
+                             "wavelengths": ",".join(map(str, best[1])), "sets_searched": n})
+                print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(RR / "assumption_nas_exhaustive.csv", index=False)
 
 
 if __name__ == "__main__":

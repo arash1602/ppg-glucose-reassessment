@@ -33,6 +33,18 @@ def main(B=1000, seed=0):
     preds["Constant: VitalDB mean"] = np.full(len(M), V["glucose"].mean())
     for n, d in deep.items():
         preds[n] = M[["file"]].merge(d[["file", "pred"]], on="file")["pred"].to_numpy()
+    # pretrained foundation models (step 21), when their per-recording MUST predictions exist
+    for n, f in [("PaPaGei-S, frozen (ridge)", "fm_ridge_papagei"), ("PaPaGei-S, frozen + age, sex, BMI (ridge)", "fm_ridge_papagei_demo"),
+                 ("PaPaGei-S, fine-tuned", "fm_finetune_papagei"), ("PaPaGei-S, fine-tuned + age, sex, BMI", "fm_finetune_papagei_demo"),
+                 ("Pulse-PPG, frozen (ridge)", "fm_ridge_pulseppg"), ("Pulse-PPG, frozen + age, sex, BMI (ridge)", "fm_ridge_pulseppg_demo")]:
+        fp = C.RESULTS_DIR / "preds" / f"{f}_must.csv"
+        if fp.exists():
+            d = pd.read_csv(fp, dtype={"file": str})
+            q = M[["file"]].merge(d[["file", "pred"]], on="file", how="left")["pred"].to_numpy()
+            if np.isfinite(q).all():
+                preds[n] = q
+            else:
+                print(f"{n}: {np.isnan(q).sum()} matched recordings without a prediction - left out")
     y = M["glucose"].to_numpy(); g = M["subjectid"].to_numpy(); subs = np.unique(g)
     idx = {s: np.where(g == s)[0] for s in subs}; rng = np.random.default_rng(seed)
     draws = [np.concatenate([idx[s] for s in rng.choice(subs, len(subs))]) for _ in range(B)]

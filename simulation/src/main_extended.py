@@ -27,9 +27,10 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import tissue_model.tissue_params as params
 import photon_sim.monte_carlo as mc
 
-OUT = Path("results_extended")
+import os
+OUT = Path(os.environ.get("GLU_SIM_OUT", "results_extended"))
 WAVELENGTHS = [660, 760, 810, 850, 880, 940, 970] + list(range(1000, 1701, 10))
-BATCHES = 5
+BATCHES = int(os.environ.get("GLU_SIM_BATCHES", "5"))
 SDS = ["SDS_1.7mm", "SDS_2.0mm", "SDS_2.3mm", "SDS_2.6mm", "SDS_2.9mm"]
 DMU_S_DCG_REL = -0.0029     # same assumption as main.py (relative change of mu_s per mmol/L)
 

@@ -1,15 +1,15 @@
-# Versions used for the feature-model tables (Tables 7-17). PyTorch: install separately with CUDA
-# (see README); any 2.x CUDA build works.
-numpy==2.2.6
-scipy==1.15.3
-pandas==2.3.3
-scikit-learn==1.7.2
-matplotlib>=3.8
+# Versions of the analysis environment (C:\glucose_venv, Python 3.13.17), read from its installed packages.
+# PyTorch: install separately with CUDA (see README); the analyses used torch 2.14.1+cu126.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
 tabulate>=0.9
-vitaldb>=1.4
+vitaldb==1.7.2
 # simulation
-pmcx
+pmcx==0.8.0
 pyyaml
 # firmware tools
-pyserial
-platformio
+pyserial==3.5
+platformio==6.2.0

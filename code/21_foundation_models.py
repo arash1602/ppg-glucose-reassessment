@@ -351,6 +351,9 @@ def must(models, R):
             D = np.where(np.isfinite(D), D, np.nanmean(D, 0)) if D.shape[1] else D
             X = np.hstack([E[ok], D]); sc, m, a = ridge_fit(X, y, g)
             p = m.predict(sc.transform(np.hstack([z["emb"], Dm])))
+            tag = "" if name == "embedding" else "_demo"
+            pd.DataFrame({"file": T.index.astype(str), "subjectid": T["subjectid"].to_numpy(), "y": T["glucose"].to_numpy(),
+                          "pred": p}).to_csv(PRED / f"fm_ridge_{key}{tag}_must.csv", index=False)   # for step 19
             mm = M.basic(T["glucose"], p); mm.update(M.clarke(T["glucose"], p))
             rows.append({"model": f"{NAMES[key]} {name} (ridge, trained on all VitalDB)", "rmse": round(mm["rmse"], 2),
                          "mard": round(mm["mard"], 2), "r2": round(mm["r2"], 3), "pearson_r": round(mm["pearson_r"], 3),

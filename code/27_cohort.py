@@ -56,7 +56,12 @@ def main():
         df["dup"] = df.groupby(["caseid", "t_ms"]).cumcount()
         return df
     G = keyed(G)
-    W = keyed(stored_readings())[["caseid", "t_ms", "dup"]].assign(window_ok=True)
+    W = stored_readings()
+    log = C.DATA_DIR / "download_log.jsonl"          # step 01 log: cases without stored windows there
+    if log.exists():
+        st = pd.read_json(log, lines=True)
+        W = W[W.caseid.isin(st.loc[st.status.astype(str).str.startswith("ok"), "caseid"])]
+    W = keyed(W)[["caseid", "t_ms", "dup"]].assign(window_ok=True)
     G = G.merge(W, on=["caseid", "t_ms", "dup"], how="left"); G["window_ok"] = G["window_ok"].fillna(False).astype(bool)
     Rk = keyed(R[["caseid", "dt"]])[["caseid", "t_ms", "dup"]].assign(included=True)
     G = G.merge(Rk, on=["caseid", "t_ms", "dup"], how="left"); G["included"] = G["included"].fillna(False).astype(bool)

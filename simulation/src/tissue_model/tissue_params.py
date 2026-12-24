@@ -244,15 +244,17 @@ sub_lower_bound = {
 # ============== MC simulation parameters ==============
 
 glass_thickness_mm = 0.2
-epi_thickness_mm = 0.1     
-derm_thickness_mm = 1      
+import os as _os
+# layer thicknesses; GLU_EPI_MM / GLU_DERM_MM override them for the thickness sensitivity runs
+epi_thickness_mm = float(_os.environ.get("GLU_EPI_MM", "0.1"))
+derm_thickness_mm = float(_os.environ.get("GLU_DERM_MM", "1"))
 sub_thickness_mm = 10      
 vox_size_mm = 0.1      
 
-glass_thickness_vox = int(glass_thickness_mm / vox_size_mm)
-epi_thickness_vox = int(epi_thickness_mm / vox_size_mm)
-derm_thickness_vox = int(derm_thickness_mm / vox_size_mm)
-sub_thickness_vox = int(sub_thickness_mm / vox_size_mm)
+glass_thickness_vox = int(round(glass_thickness_mm / vox_size_mm))
+epi_thickness_vox = int(round(epi_thickness_mm / vox_size_mm))
+derm_thickness_vox = int(round(derm_thickness_mm / vox_size_mm))
+sub_thickness_vox = int(round(sub_thickness_mm / vox_size_mm))
 
 bot_glass_depth_vox = glass_thickness_vox
 bot_epi_depth_vox = epi_thickness_vox + glass_thickness_vox
