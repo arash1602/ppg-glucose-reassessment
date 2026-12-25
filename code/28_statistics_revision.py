@@ -62,8 +62,10 @@ def primary(n=2000, seed=0):
                      "ci97.5_bonferroni": tuple(np.round(np.percentile(d, [1.25, 98.75]), 2)),
                      "p_one_sided": (np.sum(d <= 0) + 1) / (n + 1)}
     order = sorted(res, key=lambda k: res[k]["p_one_sided"])
-    for i, k in enumerate(order):
-        res[k]["p_holm"] = min(1.0, res[k]["p_one_sided"] * (len(order) - i))
+    run = 0.0
+    for i, k in enumerate(order):                 # Holm step-down, kept monotone
+        run = max(run, min(1.0, res[k]["p_one_sided"] * (len(order) - i)))
+        res[k]["p_holm"] = run
     return pd.DataFrame(res).T
 
 

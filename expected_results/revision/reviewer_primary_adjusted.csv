@@ -1,3 +1,3 @@
 ,gain,ci95,ci97.5_bonferroni,p_one_sided,p_holm
-uncalibrated,1.1,"(np.float64(0.72), np.float64(1.47))","(np.float64(0.66), np.float64(1.51))",0.0004997501249375312,0.0009995002498750624
-calibrated,1.57,"(np.float64(0.73), np.float64(2.57))","(np.float64(0.63), np.float64(2.74))",0.0004997501249375312,0.0004997501249375312
+uncalibrated,1.1,"(np.float64(0.72), np.float64(1.47))","(np.float64(0.66), np.float64(1.51))",0.0004997501249375,0.000999500249875
+calibrated,1.57,"(np.float64(0.73), np.float64(2.57))","(np.float64(0.63), np.float64(2.74))",0.0004997501249375,0.000999500249875
