@@ -1,0 +1,2 @@
+board,where,volts,i_idle_mA,i_run_mA,ms_per_estimate,estimates,energy_mJ,run_power_mW
+ESP32-S3,USB 5 V,5.0,62.8,65.7,305.097,132,4.4239,328.5
