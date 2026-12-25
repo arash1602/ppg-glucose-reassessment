@@ -1,17 +1,17 @@
 variable,included,excluded,smd
-patients,2992,1826,
-"age, years, mean (SD)",58.6 (14.9),57.5 (14.7),0.075
-"BMI, kg/m2, mean (SD)",23.1 (3.6),23.1 (3.5),0.005
-"operation duration, h, mean (SD)",3.9 (1.7),2.8 (1.9),0.581
-"pre-operative glucose, mg/dL, mean (SD)",118.9 (45.9),115.6 (42.0),0.076
+patients,2991,1827,
+"age, years, mean (SD)",58.6 (14.9),57.5 (14.7),0.074
+"BMI, kg/m2, mean (SD)",23.2 (3.6),23.1 (3.5),0.006
+"operation duration, h, mean (SD)",3.9 (1.7),2.8 (1.9),0.58
+"pre-operative glucose, mg/dL, mean (SD)",118.9 (46.0),115.6 (42.0),0.076
 "glucose labs per patient, mean (SD)",8.6 (17.0),5.3 (12.1),0.217
-"female, %",45.7,47.3,-0.031
+"female, %",45.7,47.2,-0.03
 "diabetes, %",12.1,9.5,0.084
 "hypertension, %",33.4,30.7,0.058
-"emergency operation, %",11.8,14.0,-0.064
-"asa = 2.0, %",61.9,58.1,0.079
-"asa = 1.0, %",22.2,28.6,-0.149
-"asa = 3.0, %",13.2,10.0,0.099
+"emergency operation, %",11.8,14.0,-0.063
+"asa = 2.0, %",61.9,58.0,0.08
+"asa = 1.0, %",22.1,28.7,-0.151
+"asa = 3.0, %",13.2,10.0,0.1
 "asa = 4.0, %",0.4,0.9,-0.055
 "asa = 6.0, %",0.1,0.1,0.005
 "department = General surgery, %",62.4,89.4,-0.664
@@ -22,5 +22,5 @@ patients,2992,1826,
 "ane_type = Spinal, %",0.1,6.3,-0.361
 "ane_type = Sedationalgesia, %",0.1,2.2,-0.2
 "approach = Open, %",39.6,62.2,-0.464
-"approach = Videoscopic, %",54.7,34.2,0.422
-"approach = Robotic, %",5.6,3.6,0.098
+"approach = Videoscopic, %",54.8,34.2,0.423
+"approach = Robotic, %",5.6,3.6,0.099

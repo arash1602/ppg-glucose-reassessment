@@ -1,7 +1,7 @@
 group,n,mean,sd,median,q1,q3,min,max,below70_pct,above180_pct
-included readings,7228.0,120.7,35.7,112.0,97.0,137.0,30.0,483.0,1.41,6.38
-excluded readings (value in range),28115.0,138.2,53.7,125.0,101.0,162.0,20.0,589.0,1.26,17.22
+included readings,7224.0,120.7,35.7,112.0,97.0,137.0,30.0,483.0,1.41,6.38
+excluded readings (value in range),28119.0,138.2,53.7,125.0,101.0,162.0,20.0,589.0,1.26,17.22
   excluded: fewer than 10 accepted beats,65.0,121.5,39.4,114.0,95.0,139.0,60.0,238.0,4.62,10.77
-  excluded: incomplete or >50% missing +/-8-min window,22431.0,135.2,52.8,121.0,100.0,156.0,20.0,589.0,1.24,15.22
+  excluded: incomplete or >50% missing +/-8-min window,22435.0,135.2,52.8,121.0,100.0,156.0,20.0,589.0,1.24,15.22
   excluded: no PLETH waveform in the case,5619.0,150.4,55.6,143.0,107.0,181.0,23.0,508.0,1.3,25.27
 SMD included vs excluded,,-0.385,,,,,,,,

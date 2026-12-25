@@ -1,0 +1,8 @@
+analysis,mgdl,wavelengths
+"single channel, +0.1 mm dermis, at 1090 nm 2.9 mm",422.7,
+"single channel, +0.1 mm dermis, median 1000-1700 nm",501.1,
+"four wavelengths, thickness as added confounder",11.3,
+"best 5 wavelengths, thickness as added confounder",9.8,"1310,1340,1410,1590,1620"
+"best 6 wavelengths, thickness as added confounder",9.3,"1340,1370,1420,1570,1600,1690"
+"best 7 wavelengths, thickness as added confounder",8.5,"1320,1350,1380,1420,1570,1600,1680"
+"best 8 wavelengths, thickness as added confounder",7.9,"1310,1350,1380,1420,1570,1600,1630,1690"

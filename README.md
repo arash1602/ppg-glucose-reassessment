@@ -94,6 +94,15 @@ download and feature steps resume where they stopped.
 | 22 | `python 25_device_heldout.py`, then `esp32\hil_heldout.bat COMx` | revision: device model trained without fold-0 patients, hardware-in-the-loop test on 30 of their recordings, energy per estimate; `--restore` puts the deployed model back |
 | 23 | `python 28_statistics_revision.py` | revision: Clopper-Pearson intervals for detection (Table 12), Bonferroni and Holm adjustment of the two primary tests |
 | 24 | `cd simulation && python src/analysis/assumption_sensitivity.py` | revision: confounder magnitudes x0.5/x2, temperature, melanin, contact pressure, correlated noise (Tables 14, S8, S9) |
+| 25 | `python 29_patient_level_detection.py` | revision: patient-level detection with exact intervals (Table 12 notes) |
+| 26 | `cd simulation && run_thickness_sensitivity.bat` | revision: four skin-thickness geometries and thickness as a confounder (GPU; Table S11) |
+
+Two launchers in the repository root run the revision on Windows: `run_reproduce.bat` reruns every
+CPU evaluation step behind the feature-model, MUST and detection tables (steps 3, 5, 7-9, 11, 13, 16
+`probe`, 12, 18-20, 23 and 25) into `results_repro/`, leaving `results/` untouched, and
+`run_gpu_revision.bat` runs steps 26 and 21. On the same computer the CPU steps are deterministic: two
+complete runs gave identical files. The gradient-boosting results of the original submission differ
+from this rerun by up to 0.15 mg/dL in RMSE; `expected_results/` holds the rerun.
 
 Step 12 (`12_device_models.py`) is an earlier version of the device model kept for completeness; the
 paper uses steps 13, 14 and 17.

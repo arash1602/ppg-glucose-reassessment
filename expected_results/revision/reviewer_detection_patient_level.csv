@@ -1,0 +1,7 @@
+model,readings,patients,hypo_patients_with_event,hypo_patient_sensitivity,hypo_mean_share_detected_pct,hypo_patient_false_alarm,hyper_patients_with_event,hyper_patient_sensitivity,hyper_mean_share_detected_pct,hyper_patient_false_alarm
+ResNet34-1D,7224,2991,75,0.0 (0.0 to 4.8),0.0,0.0 (0.0 to 0.1),260,0.0 (0.0 to 1.4),0.0,0.0 (0.0 to 0.1)
+Clinical + time + PPG,7224,2991,75,0.0 (0.0 to 4.8),0.0,0.0 (0.0 to 0.1),260,3.8 (1.9 to 7.0),2.4,0.4 (0.2 to 0.8)
+"All signals, no calibration",7224,2991,75,0.0 (0.0 to 4.8),0.0,0.0 (0.0 to 0.1),260,3.8 (1.9 to 7.0),2.2,0.5 (0.3 to 0.9)
+"Calibrated, no PPG",4233,2073,42,2.4 (0.1 to 12.6),2.4,0.4 (0.2 to 0.8),231,29.4 (23.6 to 35.8),27.4,3.0 (2.3 to 3.9)
+Calibrated + PPG,4233,2073,42,4.8 (0.6 to 16.2),4.8,0.3 (0.1 to 0.7),231,30.7 (24.9 to 37.1),27.0,3.3 (2.5 to 4.1)
+"Calibrated, all signals",4233,2073,42,2.4 (0.1 to 12.6),2.4,0.3 (0.1 to 0.7),231,32.9 (26.9 to 39.4),30.4,3.5 (2.7 to 4.4)
