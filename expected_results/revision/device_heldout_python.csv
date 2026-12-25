@@ -1,5 +1,5 @@
 set,n,rmse,mard
-"fold 0, calibration-free",1459,33.53,19.87
-"fold 0, calibrated",827,28.73,16.79
-30 HIL recordings: 20 calibration-free,20,30.73,23.13
-30 HIL recordings: 10 calibrated,10,41.43,15.98
+"fold 0, calibration-free",1387,30.94,19.15
+"fold 0, calibrated",749,25.21,15.35
+30 HIL recordings: 20 calibration-free,20,25.44,20.4
+30 HIL recordings: 10 calibrated,10,28.16,16.11
