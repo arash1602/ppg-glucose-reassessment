@@ -2,8 +2,11 @@
 
 Code, simulation, firmware and manuscript sources for:
 
-> M. Ghamari, M. Chhetri, S. Kundu, K. Alipour, B. Tarvirdizadeh. *Reassessing photoplethysmography-based blood glucose estimation:
-> patient-independent validation, optical modeling, and embedded implementation.* (manuscript, 2026)
+> M. Ghamari, M. Chhetri, S. Kundu, K. Alipour, B. Tarvirdizadeh, "Reassessing Photoplethysmography-Based Blood Glucose Estimation: Patient-Independent Validation, Optical Modeling, and Embedded Implementation," submitted to *IEEE Access*, 2026.
+
+**If you use this code, or any part of it (analysis pipeline, Monte Carlo skin model, firmware or derived data),
+please cite the paper above.** A BibTeX entry is given in [Section 7](#7-licence-and-citation), and GitHub's
+"Cite this repository" button uses `CITATION.cff`. The citation will be updated with the DOI once the paper is published.
 
 It extends Zeynali et al., *Sci. Rep.* 15:581 (2025) to patient-wise cross-validation on
 VitalDB, tests on MUST, models the optics of three-layer skin with Monte Carlo (MCX), and runs a
@@ -198,5 +201,17 @@ features and labels in `expected_results/` and `paper/data/`, and one 60-s PPG w
 vector in `code/esp32/`. These are derived from VitalDB (PhysioNet release, CC BY 4.0) and MUST
 (Mendeley Data, CC BY 4.0) and are shared under the same licence, with attribution to the original authors.
 
-Please cite the paper above and, for the datasets, Lee et al., *Sci. Data* 9:279 (2022) (VitalDB) and
+**If you use this code, please cite:**
+
+```bibtex
+@article{ghamari2026reassessing,
+  author  = {Ghamari, Mohammad and Chhetri, Milan and Kundu, Souvik and Alipour, Khalil and Tarvirdizadeh, Bahram},
+  title   = {Reassessing Photoplethysmography-Based Blood Glucose Estimation: Patient-Independent Validation, Optical Modeling, and Embedded Implementation},
+  journal = {IEEE Access},
+  year    = {2026},
+  note    = {Submitted. Code: https://github.com/arash1602/ppg-glucose-reassessment}
+}
+```
+
+For the datasets, please also cite Lee et al., *Sci. Data* 9:279 (2022) (VitalDB) and
 Kermani & Esmaeili, Mendeley Data, doi:10.17632/37pm7jk7jn (2023) (MUST).
